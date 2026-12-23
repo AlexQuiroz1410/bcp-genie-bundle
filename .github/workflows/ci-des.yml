@@ -36,6 +36,23 @@ jobs:
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@v1.32.0
 
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@v1.32.0
+
+      - name: Configure Genie User DES
+        shell: bash
+        env:
+          GENIE_USER_DES: ${{ secrets.GENIE_USER_DES }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GENIE_USER_DES" ]; then
+            echo "::error::Missing GENIE_USER_DES secret"
+            exit 1
+          fi
+
+          echo "BUNDLE_VAR_genie_user_email=$GENIE_USER_DES" >> "$GITHUB_ENV"
+
       - name: Authenticate Service Principal
         shell: bash
         env:
@@ -50,7 +67,8 @@ jobs:
             --url "${DB_HOST%/}/oidc/v1/token" \
             --user "${DB_CLIENT_ID}:${DB_CLIENT_SECRET}" \
             --data-urlencode "grant_type=client_credentials" \
-            --data-urlencode "scope=genie workspace sql unity-catalog:read")
+            --data-urlencode "scope=genie workspace sql unity-catalog:read access-management")
+
 
           token=$(echo "$response" | jq -er '.access_token')
 
