@@ -64,3 +64,14 @@ targets:
       agent_title: "Agent TPCH - Bundle CERT"
       catalogo_destino: genie_cert
       schema_destino: samples
+
+  des_ci:
+    mode: production
+
+    workspace:
+      root_path: /Workspace/Deployments/${bundle.name}/${bundle.target}
+
+    variables:
+      agent_title: "Agent TPCH - Bundle DES CI"
+      catalogo_destino: genie_des
+      schema_destino: samples
