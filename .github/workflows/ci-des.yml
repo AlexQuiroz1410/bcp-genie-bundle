@@ -2,6 +2,12 @@ name: CI - Genie Agent DES
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "¿Desplegar Genie Agent en DES CI?"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +68,9 @@ jobs:
           chmod 600 "$config_file"
 
           echo "DATABRICKS_CONFIG_FILE=$config_file" >> "$GITHUB_ENV"
+          echo "DATABRICKS_HOST=$DB_HOST" >> "$GITHUB_ENV"
+          echo "DATABRICKS_TOKEN=$token" >> "$GITHUB_ENV"
+          echo "DATABRICKS_AUTH_TYPE=pat" >> "$GITHUB_ENV"
 
       - name: Verify Service Principal
         run: |
@@ -85,8 +94,23 @@ jobs:
           if [ -n "${DATABRICKS_CONFIG_FILE:-}" ]; then
             rm -f "$DATABRICKS_CONFIG_FILE"
           fi
+
       - name: Plan Bundle DES CI
         run: |
           databricks bundle plan \
+            --target des_ci \
+            
+      - name: Deploy Genie Agent DES CI
+        if: ${{ inputs.deploy == true }}
+        run: |
+          databricks bundle deploy \
+            --target des_ci \
+            --profile SP_GENIE_DES \
+            --auto-approve
+
+      - name: Verify Genie Deployment
+        if: ${{ inputs.deploy == true }}
+        run: |
+          databricks bundle summary \
             --target des_ci \
             --profile SP_GENIE_DES
