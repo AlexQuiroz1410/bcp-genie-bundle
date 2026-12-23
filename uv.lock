@@ -1,3 +1,43 @@
 version = 1
 revision = 5
-requires-python = ">=3.13"
+requires-python = "==3.13.*"
+
+[[package]]
+name = "bcp-genie-bundle"
+version = "0.1.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "databricks-bundles" },
+    { name = "pydabs-genie-agent-retarget" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "databricks-bundles", specifier = "==1.32.0" },
+    { name = "pydabs-genie-agent-retarget" },
+]
+
+[[package]]
+name = "databricks-bundles"
+version = "1.32.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/05/9f57a4635d7a874d7a442a0043459e57824f8af504a6eebf9858df373ac7/databricks_bundles-1.32.0.tar.gz", hash = "sha256:4bbce459fcf17b4ee675fd6d8d620f4e4ab4864f139982c4358290e2cf5aeb1f", size = 347773, upload-time = "2026-12-17T11:55:37.575Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8b/5b/c73d47835a483dc99a67b2b3fafd79e509d053007356b7c86a6e7a433792/databricks_bundles-1.32.0-py3-none-any.whl", hash = "sha256:732d3adaece03c34505085682332f2472dbb92350f105b9a43241ef6b718b67a", size = 830949, upload-time = "2026-12-17T11:55:36.197Z" },
+]
+
+[[package]]
+name = "pydabs-genie-agent-retarget"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "databricks-bundles" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f8/61/8edab7f9557cb01425a33d0855b115f3a9b5968c6507e54f4def6c647b7a/pydabs_genie_agent_retarget-0.3.0.tar.gz", hash = "sha256:2ea8d6b1d92c3190026ef42d4b4b9c361b08aa984bff0ec6dfd97103ca9ffd33", size = 47120, upload-time = "2026-12-22T12:40:52.518Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/a8/22efdc6e3d7b2717ca0742c64fa48028947c6451796829bf3086e3ad2521/pydabs_genie_agent_retarget-0.3.0-py3-none-any.whl", hash = "sha256:ec040b958bf67742b13c0b6515265d6553f4d9922bfe506f6a074d2aaf2f1e1d", size = 13771, upload-time = "2026-12-22T12:40:51.467Z" },
+]
