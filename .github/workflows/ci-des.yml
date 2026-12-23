@@ -85,3 +85,8 @@ jobs:
           if [ -n "${DATABRICKS_CONFIG_FILE:-}" ]; then
             rm -f "$DATABRICKS_CONFIG_FILE"
           fi
+      - name: Plan Bundle DES CI
+        run: |
+          databricks bundle plan \
+            --target des_ci \
+            --profile SP_GENIE_DES
