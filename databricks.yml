@@ -16,10 +16,13 @@ variables:
     description: "Nombre del SQL Warehouse del ambiente"
     default: "Serverless Starter Warehouse"
 
-
   warehouse_id:
     lookup:
       warehouse: ${var.warehouse_name}
+
+  genie_user_email:
+    description: "Usuario autorizado para ejecutar el Genie Agent en DES CI"
+    default: ""
 
   agent_title:
     description: "Nombre del Genie Agent"
@@ -75,3 +78,10 @@ targets:
       agent_title: "Agent TPCH - Bundle DES CI"
       catalogo_destino: genie_des
       schema_destino: samples
+      
+    resources:
+      genie_spaces:
+        agent_tpch:
+          permissions:
+            - user_name: ${var.genie_user_email}
+              level: CAN_RUN
