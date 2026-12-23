@@ -1,0 +1,1179 @@
+{
+  "config": {
+    "sample_questions": [
+      {
+        "id": "0d1e0d1e0d1e0d1e0d1e0d1e0d1e0d1e",
+        "question": [
+          "¿Cuál fue el ingreso neto por región en 1997?"
+        ]
+      },
+      {
+        "id": "1e2f1e2f1e2f1e2f1e2f1e2f1e2f1e2f",
+        "question": [
+          "Compara las ventas netas por segmento de mercado en 1996"
+        ]
+      },
+      {
+        "id": "2f3a2f3a2f3a2f3a2f3a2f3a2f3a2f3a",
+        "question": [
+          "¿Qué artículos generaron más ingresos netos en 1997?"
+        ]
+      },
+      {
+        "id": "3a4b3a4b3a4b3a4b3a4b3a4b3a4b3a4b",
+        "question": [
+          "¿Cuáles son los proveedores con mayor costo de suministro promedio?"
+        ]
+      },
+      {
+        "id": "8b9c8b9c8b9c8b9c8b9c8b9c8b9c8b9c",
+        "question": [
+          "¿Cuáles fueron los ingresos netos por año?"
+        ]
+      },
+      {
+        "id": "9c0d9c0d9c0d9c0d9c0d9c0d9c0d9c0d",
+        "question": [
+          "¿Cuáles son los 10 clientes con mayores ingresos netos en 1996?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "column_configs": [
+          {
+            "column_name": "c_acctbal",
+            "description": [
+              "Saldo de la cuenta del cliente en dólares; puede ser negativo."
+            ],
+            "display_name": "Saldo de cuenta",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "saldo",
+              "balance",
+              "cuenta corriente"
+            ]
+          },
+          {
+            "column_name": "c_address",
+            "description": [
+              "Dirección del cliente."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "c_comment",
+            "description": [
+              "Comentario libre sobre el cliente."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "c_custkey",
+            "description": [
+              "Identificador único del cliente; clave primaria de customer."
+            ],
+            "display_name": "Clave de cliente",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id cliente",
+              "customer key",
+              "customer id"
+            ]
+          },
+          {
+            "column_name": "c_mktsegment",
+            "description": [
+              "Segmento de mercado del cliente: uno de AUTOMOBILE, BUILDING, FURNITURE, HOUSEHOLD o MACHINERY."
+            ],
+            "display_name": "Segmento de mercado",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "segmento",
+              "mercado",
+              "mktsegment",
+              "market segment"
+            ]
+          },
+          {
+            "column_name": "c_name",
+            "description": [
+              "Nombre del cliente, con formato 'Customer#000000001'."
+            ],
+            "display_name": "Nombre de cliente",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "cliente",
+              "customer name",
+              "nombre"
+            ]
+          },
+          {
+            "column_name": "c_nationkey",
+            "description": [
+              "Clave foránea a nation.n_nationkey: nación del cliente."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "nación del cliente",
+              "país del cliente"
+            ]
+          },
+          {
+            "column_name": "c_phone",
+            "description": [
+              "Teléfono del cliente, con código de país entre paréntesis."
+            ],
+            "enable_format_assistance": true
+          }
+        ],
+        "description": [
+          "Clientes del mayorista. Un registro por cliente; c_custkey es la clave primaria. Úsala para el nombre, segmento de mercado, saldo de cuenta y nación de cada cliente."
+        ],
+        "identifier": "samples.tpch.customer"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "l_comment",
+            "description": [
+              "Comentario libre sobre la línea de pedido."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "l_commitdate",
+            "description": [
+              "Fecha comprometida de entrega de la línea (tipo DATE, formato YYYY-MM-DD)."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "l_discount",
+            "description": [
+              "Descuento de la línea como fracción decimal entre 0.00 y 0.10 (0.05 equivale a 5%)."
+            ],
+            "display_name": "Descuento",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "descuento"
+            ]
+          },
+          {
+            "column_name": "l_extendedprice",
+            "description": [
+              "Importe bruto de la línea en dólares (cantidad por precio unitario), antes de descuento e impuesto."
+            ],
+            "display_name": "Importe de línea",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "importe",
+              "monto",
+              "precio extendido",
+              "extended price",
+              "importe bruto"
+            ]
+          },
+          {
+            "column_name": "l_linenumber",
+            "description": [
+              "Número de línea dentro del pedido (1, 2, ...); junto con l_orderkey identifica la línea."
+            ]
+          },
+          {
+            "column_name": "l_linestatus",
+            "description": [
+              "Estado de la línea: F = finalizada, O = abierta."
+            ],
+            "display_name": "Estado de línea",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "estado de la línea"
+            ]
+          },
+          {
+            "column_name": "l_orderkey",
+            "description": [
+              "Clave foránea a orders.o_orderkey: pedido al que pertenece la línea."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id pedido"
+            ]
+          },
+          {
+            "column_name": "l_partkey",
+            "description": [
+              "Clave foránea a part.p_partkey: artículo vendido en la línea."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id artículo"
+            ]
+          },
+          {
+            "column_name": "l_quantity",
+            "description": [
+              "Cantidad de artículos pedidos en la línea, entre 1 y 50."
+            ],
+            "display_name": "Cantidad",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "cantidad",
+              "unidades"
+            ]
+          },
+          {
+            "column_name": "l_receiptdate",
+            "description": [
+              "Fecha real de recepción del envío (tipo DATE, formato YYYY-MM-DD)."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "l_returnflag",
+            "description": [
+              "Devolución de la línea: R = devuelta, A = aceptada (no devuelta), N = no aplica (línea abierta)."
+            ],
+            "display_name": "Indicador de devolución",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "devolución",
+              "retorno",
+              "return flag"
+            ]
+          },
+          {
+            "column_name": "l_shipdate",
+            "description": [
+              "Fecha de envío de la línea (tipo DATE, entre 1992 y 1998)."
+            ],
+            "display_name": "Fecha de envío",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "envío",
+              "fecha de despacho"
+            ]
+          },
+          {
+            "column_name": "l_shipinstruct",
+            "description": [
+              "Instrucción de entrega de la línea (DELIVER IN PERSON, TAKE BACK RETURN, COLLECT COD o NONE)."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "l_shipmode",
+            "description": [
+              "Modo de envío de la línea: uno de RAIL, SHIP, TRUCK, REG AIR, AIR o MAIL."
+            ],
+            "display_name": "Modo de envío",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "transporte",
+              "medio de envío",
+              "ship mode"
+            ]
+          },
+          {
+            "column_name": "l_suppkey",
+            "description": [
+              "Clave foránea a supplier.s_suppkey: proveedor de la línea."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id proveedor"
+            ]
+          },
+          {
+            "column_name": "l_tax",
+            "description": [
+              "Impuesto de la línea como fracción decimal entre 0.00 y 0.08 (0.05 equivale a 5%)."
+            ],
+            "display_name": "Impuesto",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "impuesto",
+              "tasa"
+            ]
+          }
+        ],
+        "description": [
+          "Líneas de pedido: el detalle de cada pedido. Cada pedido de orders se compone de 1 a 7 líneas, con artículo, cantidad, importe, descuento, impuesto, fechas de envío y modo de envío. Es la tabla base para analizar ingresos por artículo, proveedor o cliente."
+        ],
+        "identifier": "samples.tpch.lineitem"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "n_comment",
+            "description": [
+              "Comentario libre sobre la nación."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "n_name",
+            "description": [
+              "Nombre de la nación (existen 25 naciones)."
+            ],
+            "display_name": "Nación",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "país",
+              "nación",
+              "nation name"
+            ]
+          },
+          {
+            "column_name": "n_nationkey",
+            "description": [
+              "Identificador único de la nación; clave primaria de nation."
+            ],
+            "display_name": "Clave de nación",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id nación",
+              "nation key"
+            ]
+          },
+          {
+            "column_name": "n_regionkey",
+            "description": [
+              "Clave foránea a region.r_regionkey: región a la que pertenece la nación."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id región"
+            ]
+          }
+        ],
+        "description": [
+          "Naciones. Un registro por nación (n_nationkey es la clave primaria); conecta clientes y proveedores con su región a través de n_regionkey."
+        ],
+        "identifier": "samples.tpch.nation"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "o_clerk",
+            "description": [
+              "Empleado que registró el pedido, con formato 'Clerk#000000123'."
+            ],
+            "display_name": "Empleado",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "clerk",
+              "empleado",
+              "cajero"
+            ]
+          },
+          {
+            "column_name": "o_comment",
+            "description": [
+              "Comentario libre sobre el pedido."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "o_custkey",
+            "description": [
+              "Clave foránea a customer.c_custkey: cliente que realizó el pedido."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id cliente"
+            ]
+          },
+          {
+            "column_name": "o_orderdate",
+            "description": [
+              "Fecha en que se realizó el pedido (tipo DATE, formato YYYY-MM-DD; entre 1992-01-01 y 1998-08-02)."
+            ],
+            "display_name": "Fecha de pedido",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "fecha",
+              "fecha de orden",
+              "order date"
+            ]
+          },
+          {
+            "column_name": "o_orderkey",
+            "description": [
+              "Identificador único del pedido; clave primaria de orders."
+            ],
+            "display_name": "Clave de pedido",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id pedido",
+              "order key",
+              "número de pedido"
+            ]
+          },
+          {
+            "column_name": "o_orderpriority",
+            "description": [
+              "Prioridad del pedido: 1-URGENT, 2-HIGH, 3-MEDIUM, 4-NOT SPECIFIED o 5-LOW."
+            ],
+            "display_name": "Prioridad de pedido",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "prioridad",
+              "urgencia"
+            ]
+          },
+          {
+            "column_name": "o_orderstatus",
+            "description": [
+              "Estado del pedido: F = finalizado, O = abierto, P = pendiente de pago."
+            ],
+            "display_name": "Estado de pedido",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "estado",
+              "estatus"
+            ]
+          },
+          {
+            "column_name": "o_shippriority",
+            "description": [
+              "Prioridad de envío del pedido; casi siempre 0."
+            ]
+          },
+          {
+            "column_name": "o_totalprice",
+            "description": [
+              "Precio total del pedido en dólares, a nivel de cabecera."
+            ],
+            "display_name": "Total del pedido",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "total",
+              "monto del pedido",
+              "importe total",
+              "order total"
+            ]
+          }
+        ],
+        "description": [
+          "Pedidos (cabecera). Un registro por pedido (o_orderkey es la clave primaria), con fecha, estado, prioridad, total del pedido y el cliente que lo realizó."
+        ],
+        "identifier": "samples.tpch.orders"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "p_brand",
+            "description": [
+              "Marca del artículo, con formato 'Brand#NN'."
+            ],
+            "display_name": "Marca",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "marca",
+              "brand"
+            ]
+          },
+          {
+            "column_name": "p_comment",
+            "description": [
+              "Comentario libre sobre el artículo."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "p_container",
+            "description": [
+              "Tipo de contenedor o empaque del artículo (p. ej. SM BOX, MED BAG, LG CASE, LG DRUM)."
+            ],
+            "display_name": "Contenedor",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "contenedor",
+              "empaque"
+            ]
+          },
+          {
+            "column_name": "p_mfgr",
+            "description": [
+              "Fabricante del artículo, con formato 'Manufacturer#N'."
+            ],
+            "display_name": "Fabricante",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "fabricante",
+              "manufacturer"
+            ]
+          },
+          {
+            "column_name": "p_name",
+            "description": [
+              "Nombre descriptivo del artículo, formado por términos separados por espacios."
+            ],
+            "display_name": "Nombre de artículo",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "nombre",
+              "part name"
+            ]
+          },
+          {
+            "column_name": "p_partkey",
+            "description": [
+              "Identificador único del artículo; clave primaria de part."
+            ],
+            "display_name": "Clave de artículo",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id artículo",
+              "part key"
+            ]
+          },
+          {
+            "column_name": "p_retailprice",
+            "description": [
+              "Precio de venta sugerido del artículo en dólares."
+            ],
+            "display_name": "Precio de venta",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "precio",
+              "precio de lista",
+              "retail price"
+            ]
+          },
+          {
+            "column_name": "p_size",
+            "description": [
+              "Tamaño del artículo en centímetros, entre 1 y 50."
+            ]
+          },
+          {
+            "column_name": "p_type",
+            "description": [
+              "Tipo del artículo, descripción de varias palabras (p. ej. 'PROMO BURNISHED COPPER', 'SMALL PLATED BRASS')."
+            ],
+            "display_name": "Tipo de artículo",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "tipo",
+              "type"
+            ]
+          }
+        ],
+        "description": [
+          "Catálogo de artículos. Un registro por artículo (p_partkey es la clave primaria), con nombre, fabricante, marca, tipo, tamaño, contenedor y precio de venta sugerido."
+        ],
+        "identifier": "samples.tpch.part"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "ps_availqty",
+            "description": [
+              "Unidades disponibles del artículo que ofrece ese proveedor."
+            ],
+            "display_name": "Cantidad disponible",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "inventario",
+              "existencias",
+              "stock",
+              "disponibilidad"
+            ]
+          },
+          {
+            "column_name": "ps_comment",
+            "description": [
+              "Comentario libre sobre la oferta artículo-proveedor."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "ps_partkey",
+            "description": [
+              "Clave foránea a part.p_partkey."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id artículo"
+            ]
+          },
+          {
+            "column_name": "ps_suppkey",
+            "description": [
+              "Clave foránea a supplier.s_suppkey; junto con ps_partkey forma la clave primaria."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id proveedor"
+            ]
+          },
+          {
+            "column_name": "ps_supplycost",
+            "description": [
+              "Costo por unidad en dólares que cobra el proveedor por el artículo."
+            ],
+            "display_name": "Costo de suministro",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "costo",
+              "costo unitario",
+              "supply cost"
+            ]
+          }
+        ],
+        "description": [
+          "Relación artículo-proveedor: qué proveedores ofrecen cada artículo, a qué costo y con qué disponibilidad. Un registro por combinación de artículo y proveedor."
+        ],
+        "identifier": "samples.tpch.partsupp"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "r_comment",
+            "description": [
+              "Comentario libre sobre la región."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "r_name",
+            "description": [
+              "Nombre de la región (existen 5 regiones: AFRICA, AMERICA, ASIA, EUROPE y MIDDLE EAST)."
+            ],
+            "display_name": "Región",
+            "enable_entity_matching": true,
+            "enable_format_assistance": true,
+            "synonyms": [
+              "región",
+              "region name"
+            ]
+          },
+          {
+            "column_name": "r_regionkey",
+            "description": [
+              "Identificador único de la región; clave primaria de region."
+            ],
+            "display_name": "Clave de región",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id región",
+              "region key"
+            ]
+          }
+        ],
+        "description": [
+          "Regiones geográficas. Un registro por región (r_regionkey es la clave primaria); cada nación pertenece a una región."
+        ],
+        "identifier": "samples.tpch.region"
+      },
+      {
+        "column_configs": [
+          {
+            "column_name": "s_acctbal",
+            "description": [
+              "Saldo de la cuenta del proveedor en dólares; puede ser negativo."
+            ],
+            "display_name": "Saldo de cuenta",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "saldo",
+              "balance"
+            ]
+          },
+          {
+            "column_name": "s_address",
+            "description": [
+              "Dirección del proveedor."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "s_comment",
+            "description": [
+              "Comentario libre sobre el proveedor."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "s_name",
+            "description": [
+              "Nombre del proveedor, con formato 'Supplier#000000001'."
+            ],
+            "display_name": "Nombre de proveedor",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "proveedor",
+              "supplier name",
+              "nombre"
+            ]
+          },
+          {
+            "column_name": "s_nationkey",
+            "description": [
+              "Clave foránea a nation.n_nationkey: nación del proveedor."
+            ],
+            "enable_format_assistance": true,
+            "synonyms": [
+              "nación del proveedor",
+              "país del proveedor"
+            ]
+          },
+          {
+            "column_name": "s_phone",
+            "description": [
+              "Teléfono del proveedor, con código de país."
+            ],
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "s_suppkey",
+            "description": [
+              "Identificador único del proveedor; clave primaria de supplier."
+            ],
+            "display_name": "Clave de proveedor",
+            "enable_format_assistance": true,
+            "synonyms": [
+              "id proveedor",
+              "supplier key"
+            ]
+          }
+        ],
+        "description": [
+          "Proveedores. Un registro por proveedor (s_suppkey es la clave primaria), con nombre, dirección, teléfono, saldo de cuenta y nación."
+        ],
+        "identifier": "samples.tpch.supplier"
+      }
+    ]
+  },
+  "instructions": {
+    "example_question_sqls": [
+      {
+        "id": "5e6f5e6f5e6f5e6f5e6f5e6f5e6f5e6f",
+        "question": [
+          "¿Cuáles fueron los ingresos netos por año?"
+        ],
+        "sql": [
+          "SELECT YEAR(o.o_orderdate) AS anio,\n",
+          "       SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax)) AS ingresos_netos\n",
+          "FROM samples.tpch.orders o\n",
+          "JOIN samples.tpch.lineitem l ON l.l_orderkey = o.o_orderkey\n",
+          "GROUP BY YEAR(o.o_orderdate)\n",
+          "ORDER BY anio"
+        ],
+        "usage_guidance": [
+          "Patrón base para ingresos por período: une lineitem con orders y usa la expresión de ingreso neto. Para otros períodos, sustituye la fecha usada en el agrupamiento."
+        ]
+      },
+      {
+        "id": "6f7a6f7a6f7a6f7a6f7a6f7a6f7a6f7a",
+        "question": [
+          "¿Cuáles son los 10 clientes con mayores ingresos netos en 1996?"
+        ],
+        "sql": [
+          "SELECT c.c_name AS cliente,\n",
+          "       SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax)) AS ingresos_netos\n",
+          "FROM samples.tpch.lineitem l\n",
+          "JOIN samples.tpch.orders o ON l.l_orderkey = o.o_orderkey\n",
+          "JOIN samples.tpch.customer c ON o.o_custkey = c.c_custkey\n",
+          "WHERE o.o_orderdate BETWEEN DATE'1996-01-01' AND DATE'1996-12-31'\n",
+          "GROUP BY c.c_name\n",
+          "ORDER BY ingresos_netos DESC\n",
+          "LIMIT 10"
+        ],
+        "usage_guidance": [
+          "Patrón para rankings (top N) por cliente, proveedor o artículo: une lineitem con orders y la dimensión correspondiente, filtra el año natural con la fecha de pedido y ordena por la medida."
+        ]
+      },
+      {
+        "id": "7a8b7a8b7a8b7a8b7a8b7a8b7a8b7a8b",
+        "question": [
+          "¿Cuál fue el ingreso neto por región en 1997?"
+        ],
+        "sql": [
+          "SELECT r.r_name AS region,\n",
+          "       SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax)) AS ingresos_netos\n",
+          "FROM samples.tpch.lineitem l\n",
+          "JOIN samples.tpch.orders o ON l.l_orderkey = o.o_orderkey\n",
+          "JOIN samples.tpch.customer c ON o.o_custkey = c.c_custkey\n",
+          "JOIN samples.tpch.nation n ON c.c_nationkey = n.n_nationkey\n",
+          "JOIN samples.tpch.region r ON n.n_regionkey = r.r_regionkey\n",
+          "WHERE o.o_orderdate BETWEEN DATE'1997-01-01' AND DATE'1997-12-31'\n",
+          "GROUP BY r.r_name\n",
+          "ORDER BY ingresos_netos DESC"
+        ],
+        "usage_guidance": [
+          "Patrón para análisis geográfico: la región se alcanza pasando por el cliente (o proveedor) hasta su nación y su región."
+        ]
+      }
+    ],
+    "join_specs": [
+      {
+        "comment": [
+          "Une cada oferta de suministro con su artículo."
+        ],
+        "id": "0f1a0f1a0f1a0f1a0f1a0f1a0f1a0f1a",
+        "instruction": [
+          "Cada combinación artículo-proveedor corresponde a un artículo del catálogo."
+        ],
+        "left": {
+          "alias": "ps",
+          "identifier": "samples.tpch.partsupp"
+        },
+        "right": {
+          "alias": "p",
+          "identifier": "samples.tpch.part"
+        },
+        "sql": [
+          "ps.ps_partkey = p.p_partkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada oferta de suministro con su proveedor."
+        ],
+        "id": "1a2b1a2b1a2b1a2b1a2b1a2b1a2b1a2b",
+        "instruction": [
+          "Cada combinación artículo-proveedor corresponde a un proveedor."
+        ],
+        "left": {
+          "alias": "ps",
+          "identifier": "samples.tpch.partsupp"
+        },
+        "right": {
+          "alias": "s",
+          "identifier": "samples.tpch.supplier"
+        },
+        "sql": [
+          "ps.ps_suppkey = s.s_suppkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada nación con su región."
+        ],
+        "id": "2b3c2b3c2b3c2b3c2b3c2b3c2b3c2b3c",
+        "instruction": [
+          "Cada nación pertenece a una región; cada región agrupa 5 naciones."
+        ],
+        "left": {
+          "alias": "n",
+          "identifier": "samples.tpch.nation"
+        },
+        "right": {
+          "alias": "r",
+          "identifier": "samples.tpch.region"
+        },
+        "sql": [
+          "n.n_regionkey = r.r_regionkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada cliente con su nación."
+        ],
+        "id": "3c4d3c4d3c4d3c4d3c4d3c4d3c4d3c4d",
+        "instruction": [
+          "Cada cliente pertenece a una nación."
+        ],
+        "left": {
+          "alias": "c",
+          "identifier": "samples.tpch.customer"
+        },
+        "right": {
+          "alias": "n",
+          "identifier": "samples.tpch.nation"
+        },
+        "sql": [
+          "c.c_nationkey = n.n_nationkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada proveedor con su nación."
+        ],
+        "id": "4d5e4d5e4d5e4d5e4d5e4d5e4d5e4d5e",
+        "instruction": [
+          "Cada proveedor pertenece a una nación."
+        ],
+        "left": {
+          "alias": "s",
+          "identifier": "samples.tpch.supplier"
+        },
+        "right": {
+          "alias": "n",
+          "identifier": "samples.tpch.nation"
+        },
+        "sql": [
+          "s.s_nationkey = n.n_nationkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada pedido con el cliente que lo realizó."
+        ],
+        "id": "6b7c6b7c6b7c6b7c6b7c6b7c6b7c6b7c",
+        "instruction": [
+          "Cada pedido pertenece a exactamente un cliente; un cliente puede tener muchos pedidos."
+        ],
+        "left": {
+          "alias": "o",
+          "identifier": "samples.tpch.orders"
+        },
+        "right": {
+          "alias": "c",
+          "identifier": "samples.tpch.customer"
+        },
+        "sql": [
+          "o.o_custkey = c.c_custkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une las líneas de pedido con su pedido (cabecera)."
+        ],
+        "id": "7c8d7c8d7c8d7c8d7c8d7c8d7c8d7c8d",
+        "instruction": [
+          "Cada línea pertenece a un pedido; cada pedido tiene de 1 a 7 líneas."
+        ],
+        "left": {
+          "alias": "l",
+          "identifier": "samples.tpch.lineitem"
+        },
+        "right": {
+          "alias": "o",
+          "identifier": "samples.tpch.orders"
+        },
+        "sql": [
+          "l.l_orderkey = o.o_orderkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada línea con el artículo vendido."
+        ],
+        "id": "8d9e8d9e8d9e8d9e8d9e8d9e8d9e8d9e",
+        "instruction": [
+          "Cada línea corresponde a un artículo del catálogo part."
+        ],
+        "left": {
+          "alias": "l",
+          "identifier": "samples.tpch.lineitem"
+        },
+        "right": {
+          "alias": "p",
+          "identifier": "samples.tpch.part"
+        },
+        "sql": [
+          "l.l_partkey = p.p_partkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      },
+      {
+        "comment": [
+          "Une cada línea con el proveedor del artículo."
+        ],
+        "id": "9e0f9e0f9e0f9e0f9e0f9e0f9e0f9e0f",
+        "instruction": [
+          "Cada línea de pedido tiene un proveedor asociado."
+        ],
+        "left": {
+          "alias": "l",
+          "identifier": "samples.tpch.lineitem"
+        },
+        "right": {
+          "alias": "s",
+          "identifier": "samples.tpch.supplier"
+        },
+        "sql": [
+          "l.l_suppkey = s.s_suppkey",
+          "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+        ]
+      }
+    ],
+    "sql_snippets": {
+      "expressions": [
+        {
+          "alias": "anio_pedido",
+          "display_name": "Año de pedido",
+          "id": "2c3d2c3d2c3d2c3d2c3d2c3d2c3d2c3d",
+          "instruction": [
+            "Se calcula sobre orders con el alias o. Extrae el año natural de la fecha del pedido."
+          ],
+          "sql": [
+            "YEAR(o.o_orderdate)"
+          ],
+          "synonyms": [
+            "año",
+            "anual",
+            "por año"
+          ]
+        }
+      ],
+      "filters": [
+        {
+          "display_name": "Pedidos finalizados",
+          "id": "2d3e2d3e2d3e2d3e2d3e2d3e2d3e2d3e",
+          "instruction": [
+            "Aplica sobre orders con el alias o. El estado de pedido 'F' significa finalizado (entregado y facturado); 'O' es abierto y 'P' es pendiente de pago."
+          ],
+          "sql": [
+            "o.o_orderstatus = 'F'"
+          ],
+          "synonyms": [
+            "pedidos cerrados",
+            "pedidos completados",
+            "finalized orders",
+            "completed orders"
+          ]
+        },
+        {
+          "display_name": "Pedidos abiertos",
+          "id": "3e4f3e4f3e4f3e4f3e4f3e4f3e4f3e4f",
+          "instruction": [
+            "Aplica sobre orders con el alias o. El estado 'O' significa pedido abierto (aún sin finalizar)."
+          ],
+          "sql": [
+            "o.o_orderstatus = 'O'"
+          ],
+          "synonyms": [
+            "pedidos en curso",
+            "pedidos activos",
+            "open orders"
+          ]
+        },
+        {
+          "display_name": "Líneas devueltas",
+          "id": "4f5a4f5a4f5a4f5a4f5a4f5a4f5a4f5a",
+          "instruction": [
+            "Aplica sobre lineitem con el alias l. El indicador 'R' significa línea devuelta; 'A' es aceptada (no devuelta) y 'N' no aplica (línea abierta)."
+          ],
+          "sql": [
+            "l.l_returnflag = 'R'"
+          ],
+          "synonyms": [
+            "devoluciones",
+            "artículos devueltos",
+            "returned items",
+            "returns"
+          ]
+        },
+        {
+          "display_name": "Pedidos urgentes",
+          "id": "5a6b5a6b5a6b5a6b5a6b5a6b5a6b5a6b",
+          "instruction": [
+            "Aplica sobre orders con el alias o. '1-URGENT' es la prioridad más alta de pedido; le siguen 2-HIGH, 3-MEDIUM, 4-NOT SPECIFIED y 5-LOW."
+          ],
+          "sql": [
+            "o.o_orderpriority = '1-URGENT'"
+          ],
+          "synonyms": [
+            "prioridad urgente",
+            "pedidos prioritarios",
+            "urgent orders"
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "alias": "cantidad_vendida",
+          "display_name": "Cantidad vendida",
+          "id": "1c2d1c2d1c2d1c2d1c2d1c2d1c2d1c2d",
+          "instruction": [
+            "Se calcula sobre lineitem con el alias l. Total de unidades vendidas."
+          ],
+          "sql": [
+            "SUM(l.l_quantity)"
+          ],
+          "synonyms": [
+            "unidades vendidas",
+            "volumen",
+            "piezas vendidas",
+            "units sold"
+          ]
+        },
+        {
+          "alias": "ingresos_netos",
+          "display_name": "Ingresos netos",
+          "id": "b1c2b1c2b1c2b1c2b1c2b1c2b1c2b1c2",
+          "instruction": [
+            "Se calcula sobre lineitem con el alias l. Es el ingreso neto de las líneas de pedido: importe de línea menos descuento más impuesto."
+          ],
+          "sql": [
+            "SUM(l.l_extendedprice * (1 - l.l_discount) * (1 + l.l_tax))"
+          ],
+          "synonyms": [
+            "ingreso",
+            "ingresos",
+            "venta neta",
+            "ventas netas",
+            "facturacion",
+            "facturación",
+            "net revenue",
+            "revenue",
+            "ingreso neto"
+          ]
+        },
+        {
+          "alias": "ventas_brutas",
+          "display_name": "Ventas brutas",
+          "id": "c1d2c1d2c1d2c1d2c1d2c1d2c1d2c1d2",
+          "instruction": [
+            "Se calcula sobre lineitem con el alias l. Importe de las líneas antes de descuento e impuesto."
+          ],
+          "sql": [
+            "SUM(l.l_extendedprice)"
+          ],
+          "synonyms": [
+            "importe bruto",
+            "ventas brutas",
+            "ingreso bruto",
+            "gross revenue",
+            "gross sales"
+          ]
+        }
+      ]
+    },
+    "text_instructions": [
+      {
+        "content": [
+          "Este agente responde preguntas de negocio sobre el dataset TPC-H, un mayorista internacional de artículos. Responde siempre en el idioma del usuario.\n",
+          "\n",
+          "Definiciones y reglas de negocio:\n",
+          "- Ingresos netos: usa la medida 'Ingresos netos', que aplica los descuentos y suma los impuestos de cada línea de pedido. Es la métrica por defecto cuando el usuario pregunte por ingresos, ventas o facturación.\n",
+          "- Ventas brutas: usa la medida 'Ventas brutas' cuando el usuario pida el importe antes de descuentos e impuestos.\n",
+          "- Los descuentos e impuestos se almacenan como fracciones decimales (0.05 significa 5%), no como porcentajes enteros.\n",
+          "- o_totalprice es el total del pedido a nivel de cabecera; para analizar por artículo, proveedor, nación o región usa las líneas de pedido (lineitem).\n",
+          "- Ubicación geográfica: clientes y proveedores pertenecen a una nación, y cada nación pertenece a una región; usa las relaciones predefinidas para llegar a la región.\n",
+          "- Pedidos y envíos abarcan de 1992 a 1998; un 'año' se interpreta como año natural (1 de enero a 31 de diciembre).\n",
+          "- Cuando el usuario hable de pedidos finalizados, abiertos, líneas devueltas o pedidos urgentes, aplica los filtros predefinidos con esos nombres."
+        ],
+        "id": "a1b2a1b2a1b2a1b2a1b2a1b2a1b2a1b2"
+      }
+    ]
+  },
+  "version": 2
+}

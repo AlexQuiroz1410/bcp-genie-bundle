@@ -1,0 +1,26 @@
+# Entorno virtual Python
+.venv/
+
+# Estado local de Databricks
+.databricks/
+.databrickscfg
+
+# Credenciales y variables locales
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Configuración local de VS Code
+.vscode/
+
+# Archivos de validación
+validacion_*.json
+
+# Archivos temporales
+*.log
+*.tmp

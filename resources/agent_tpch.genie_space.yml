@@ -1,0 +1,8 @@
+resources:
+  genie_spaces:
+    agent_tpch:
+      title: ${var.agent_title}
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../src/agent_tpch.geniespace.json
+      description: Agente de análisis sobre el dataset TPC-H (samples.tpch), un mayorista internacional de artículos. Cubre pedidos y líneas de pedido, clientes, proveedores, artículos, inventario de suministro y geografía (naciones y regiones). Responde preguntas de negocio en lenguaje natural sobre ingresos netos y brutos, volúmenes de pedidos, devoluciones, segmentos de mercado, costos de suministro y desempeño por cliente, proveedor, artículo, nación o región.
+      parent_path: /Workspace/Users/${workspace.current_user.userName}

@@ -1,0 +1,66 @@
+bundle:
+  name: bcp-genie-bundle
+  engine: direct
+
+include:
+  - resources/*.yml
+
+python:
+  venv_path: .venv
+  mutators:
+    - "genie_agent_retarget:retarget_genie_spaces"
+
+variables:
+
+  warehouse_name:
+    description: "Nombre del SQL Warehouse del ambiente"
+    default: "Serverless Starter Warehouse"
+
+
+  warehouse_id:
+    lookup:
+      warehouse: ${var.warehouse_name}
+
+  agent_title:
+    description: "Nombre del Genie Agent"
+    default: "Agent TPCH - Bundle DES"
+
+  catalogo_destino:
+    description: "Catalogo Unity Catalog del ambiente"
+    default: genie_des
+
+  schema_destino:
+    description: "Schema de destino del Genie Agent"
+    default: samples
+
+  genie_table_mapping:
+    type: complex
+    default:
+      samples.tpch: ${var.catalogo_destino}.${var.schema_destino}
+
+
+targets:
+
+  des:
+    default: true
+    mode: development
+
+    workspace:
+      profile: DATABRICKS_FREE
+
+    variables:
+      agent_title: "Agent TPCH - Bundle DES"
+      catalogo_destino: genie_des
+      schema_destino: samples
+      # Indicar nombre exacto del warehouse en Desarrollo porque wl warehouse_id extraera el id automaticamente 
+# El nombre en duro pq para el agent en cada entorno siempre sera el mismo, asi evitamos cambios 
+  cert:
+    mode: development
+
+    workspace:
+      profile: DATABRICKS_FREE
+
+    variables:
+      agent_title: "Agent TPCH - Bundle CERT"
+      catalogo_destino: genie_cert
+      schema_destino: samples
