@@ -1,0 +1,124 @@
+name: CI - Genie Agent CERT
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Desplegar Genie Agent en CERT CI?"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-genie:
+    name: Validate Genie Bundle CERT
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Python dependencies
+        run: |
+          uv sync --locked
+
+      - name: Setup Databricks CLI
+        uses: databricks/setup-cli@v1.32.0
+
+      - name: Authenticate Service Principal CERT
+        shell: bash
+        env:
+          DB_HOST: ${{ secrets.DATABRICKS_HOST_CERT }}
+          DB_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID_CERT }}
+          DB_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET_CERT }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$DB_HOST" ] || [ -z "$DB_CLIENT_ID" ] || [ -z "$DB_CLIENT_SECRET" ]; then
+            echo "::error::Missing CERT credentials"
+            exit 1
+          fi
+
+          response=$(curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "${DB_HOST%/}/oidc/v1/token" \
+            --user "${DB_CLIENT_ID}:${DB_CLIENT_SECRET}" \
+            --data-urlencode "grant_type=client_credentials" \
+            --data-urlencode "scope=genie workspace sql unity-catalog:read access-management")
+
+          token=$(echo "$response" | jq -er '.access_token')
+
+          echo "::add-mask::$token"
+
+          config_file="$RUNNER_TEMP/databricks-sp-cert.cfg"
+
+          {
+            echo "[SP_GENIE_CERT]"
+            echo "host = $DB_HOST"
+            echo "token = $token"
+            echo "auth_type = pat"
+          } > "$config_file"
+
+          chmod 600 "$config_file"
+
+          echo "DATABRICKS_CONFIG_FILE=$config_file" >> "$GITHUB_ENV"
+          echo "DATABRICKS_HOST=$DB_HOST" >> "$GITHUB_ENV"
+          echo "DATABRICKS_TOKEN=$token" >> "$GITHUB_ENV"
+          echo "DATABRICKS_AUTH_TYPE=pat" >> "$GITHUB_ENV"
+
+      - name: Verify Service Principal CERT
+        run: |
+          databricks current-user me \
+            --profile SP_GENIE_CERT
+
+      - name: Validate Bundle CERT CI
+        run: |
+          databricks bundle validate \
+            --target cert_ci \
+            --profile SP_GENIE_CERT
+
+      - name: Bundle Summary CERT CI
+        run: |
+          databricks bundle summary \
+            --target cert_ci \
+            --profile SP_GENIE_CERT
+
+      - name: Plan Bundle CERT CI
+        run: |
+          databricks bundle plan \
+            --target cert_ci \
+            --profile SP_GENIE_CERT
+
+      - name: Deploy Genie Agent CERT CI
+        if: ${{ inputs.deploy == true }}
+        run: |
+          databricks bundle deploy \
+            --target cert_ci \
+            --profile SP_GENIE_CERT \
+            --auto-approve
+
+      - name: Verify Genie Deployment CERT
+        if: ${{ inputs.deploy == true }}
+        run: |
+          databricks bundle summary \
+            --target cert_ci \
+            --profile SP_GENIE_CERT
+
+      - name: Cleanup temporary credentials
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${DATABRICKS_CONFIG_FILE:-}" ]; then
+            rm -f "$DATABRICKS_CONFIG_FILE"
+          fi
